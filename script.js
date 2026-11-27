@@ -355,7 +355,8 @@ function validateForm(form) {
     valid = showError(name, 'Name must be at least 2 characters.');
   } else if (nameValue.length > LIMITS.nameMax) {
     valid = showError(name, `Name must be ${LIMITS.nameMax} characters or fewer.`);
-  }
+  } else if (!/^[\p{L}\s'-]+$/u.test(nameValue)) {
+    valid = showError(name, 'Name can only contain letters, spaces, hyphens and apostrophes.');
 
   // Email: presence + format + length check
   const email = form.querySelector('#email');
@@ -466,4 +467,5 @@ function clearError(field) {
   field.classList.remove('input-error');
   field.removeAttribute('aria-invalid');
   field.removeAttribute('aria-describedby');
+}
 }
