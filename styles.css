@@ -251,6 +251,11 @@ select {
   color: var(--muted);
 }
 
+/* The normal muted grey is too dark on the black panel, so use a lighter one (about 7.6:1) */
+.hero-panel .muted {
+  color: #b5b0a5;
+}
+
 .section {
   width: min(var(--max), calc(100% - 48px));
   margin: 0 auto;
