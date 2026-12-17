@@ -26,12 +26,14 @@ server that emails contact-form enquiries to the company.
 ├── script.js           Client-side JavaScript (menu, carousels, lightbox, form validation)
 ├── server.js           Express server: serves the site and emails form enquiries
 ├── assets/             Logo and social icons
-│   └── projects/       One folder of carousel photos per project (project1-6)
+│   ├── about/          Team photo for the About page
+│   └── projects/       One folder of carousel photos per project (project1-6);
+│                       project5/01-villa-pool.jpeg is also the Home page photo
 ├── Designs/            Site map and wireframes (PNG)
 ├── package.json        Node dependencies (express, nodemailer, dotenv)
 ├── Procfile            Tells Heroku how to start the server
 ├── .slugignore         Files Heroku leaves out of the live site
-└── .gitignore          Keeps .env, node_modules and assignment files out of Git
+└── .gitignore          Keeps .env, node_modules, assignment files and editor settings out of Git
 ```
 
 ## How it works

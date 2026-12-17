@@ -8,6 +8,8 @@ node_modules/
 rubric.png
 assignment_rubric.png
 *rubric*.png
+.vscode/
+.claude/
 
 # Original source folder (kept locally only)
 solidscape_contracting_website/
