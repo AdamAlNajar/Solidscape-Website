@@ -432,6 +432,15 @@ h2 {
   min-height: 280px;
 }
 
+/* Team photo across the top of the dark card: the negative margins cancel the card's
+   35px padding so the photo reaches the card's edges */
+.about-statement .about-photo {
+  display: block;
+  width: calc(100% + 70px);
+  height: auto;
+  margin: -35px -35px 28px;
+}
+
 /* float: the big quote mark sits on the left and the heading wraps beside it */
 .quote-mark {
   float: left;
