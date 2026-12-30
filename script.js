@@ -276,7 +276,6 @@ function closeLightbox() {
 
 function setUpContactForm() {
   const form = document.querySelector('#contact-form');
-  if (!form) return; // only the contact page has the form
 
   const message = form.querySelector('#message');
   message.addEventListener('input', () => updateCharCount(message));
