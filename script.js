@@ -276,6 +276,7 @@ function closeLightbox() {
 
 function setUpContactForm() {
   const form = document.querySelector('#contact-form');
+  if (!form) return;
 
   const message = form.querySelector('#message');
   message.addEventListener('input', () => updateCharCount(message));
@@ -438,6 +439,7 @@ async function sendForm(form) {
     status.textContent = 'Thank you. Your enquiry has been sent - we will reply soon.';
     form.reset();
     updateCharCount(form.querySelector('#message'));
+    hideReplyHint(form);
   } catch (error) {
     status.classList.add('failure');
     status.textContent = 'The form could not be sent. Please try again later or contact us on WhatsApp.';

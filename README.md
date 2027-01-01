@@ -31,6 +31,7 @@ server that emails contact-form enquiries to the company.
 │                       project5/01-villa-pool.jpeg is also the Home page photo
 ├── Designs/            Site map and wireframes (PNG)
 ├── package.json        Node dependencies (express, nodemailer, dotenv)
+├── test/               Node built-in regression tests
 ├── Procfile            Tells Heroku how to start the server
 ├── .slugignore         Files Heroku leaves out of the live site
 └── .gitignore          Keeps .env, node_modules, assignment files and editor settings out of Git
@@ -75,7 +76,10 @@ server that emails contact-form enquiries to the company.
     The phone number becomes required when Phone call or WhatsApp is chosen.
 - **Server** (`server.js`) – checks the form again (never trust the browser
   alone) and sends it as a plain-text email using Nodemailer. Only the public
-  site files are served, so `.env` and source files can't be downloaded.
+  site files are served, so `.env` and source files can't be downloaded. SMTP
+  requires STARTTLS except on port `465`, which uses implicit TLS. The contact
+  endpoint allows five requests per client IP in each 15-minute window per
+  server process.
 
 ## Adding a project photo
 
@@ -114,6 +118,8 @@ one photo shows no arrows or dots; they appear as soon as there are two.
    ```
 5. Open <http://localhost:3000>.
 
+Run the regression suite with `npm test`.
+
 The pages also open directly in a browser without the server, but the contact
 form needs the server to send emails.
 
@@ -128,6 +134,13 @@ form needs the server to send emails.
 | `EMAIL_PASS` | – | SMTP password or app password |
 | `EMAIL_FROM` | `EMAIL_USER` | Address the enquiry emails are sent from |
 | `EMAIL_TO` | `contact@solidscape-uae.com` | Where enquiries are delivered |
+| `TRUST_PROXY` | unset | Set to `1` only when deployed behind one trusted reverse proxy, so rate limiting uses the forwarded client IP |
+
+The rate limit is held in memory, so it resets when the process restarts and
+is not shared between multiple server instances. Use a shared or upstream rate
+limit if the app runs on multiple instances. Only set `TRUST_PROXY=1` when the
+deployment has exactly one trusted proxy in front of this app; otherwise a
+client may spoof the forwarded IP header to evade per-client limits.
 
 ## Deploying to Heroku
 
@@ -141,8 +154,9 @@ live site doesn't need (planning documents, unused photos).
 2. **Deploy** tab → Deployment method **GitHub** → connect this repository
    → **Enable Automatic Deploys** from `main`, then **Deploy Branch**.
 3. **Settings** tab → **Reveal Config Vars** → add the email variables from
-   the table above (`EMAIL_HOST`, `EMAIL_USER`, `EMAIL_PASS`, ...). Do not add
-   `PORT` - Heroku sets it automatically.
+   the table above (`EMAIL_HOST`, `EMAIL_USER`, `EMAIL_PASS`, ...). For a
+   Heroku deployment behind its single trusted router, also set
+   `TRUST_PROXY=1`. Do not add `PORT` - Heroku sets it automatically.
 4. Click **Open app**. Every push to `main` now redeploys the site.
 
 If something goes wrong, **More → View logs** shows the server output.
